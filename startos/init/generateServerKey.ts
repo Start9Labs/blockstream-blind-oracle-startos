@@ -46,7 +46,7 @@ export const generateServerKey = sdk.setupOnInit(async (effects) => {
       effects,
       { imageId: 'pinserver' },
       sdk.Mounts.of().mountVolume({
-        volumeId: 'main',
+        volume: sdk.volumes.main,
         subpath: null,
         mountpoint: dataDir,
         readonly: false,
