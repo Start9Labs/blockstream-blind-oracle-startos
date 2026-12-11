@@ -16,7 +16,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'pinserver' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint: dataDir,
       readonly: false,
@@ -70,11 +70,12 @@ export const main = sdk.setupMain(async ({ effects }) => {
         display: i18n('Oracle API'),
         // Fetches rather than checking the port, so the check exercises the
         // WSGI app and its one worker rather than just the bound socket.
-        fn: () =>
+        fn: (signal) =>
           sdk.healthCheck.checkWebUrl(
             effects,
             `http://127.0.0.1:${oraclePort}/`,
             {
+              signal,
               successMessage: i18n('The oracle is answering requests'),
               errorMessage: i18n('The oracle is not answering requests'),
             },
